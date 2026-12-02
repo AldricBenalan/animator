@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="golf-page">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,10 +8,7 @@
   <link rel="stylesheet" href="./animator.css">
 </head>
 <body>
-  <main class="gravity-golf" aria-labelledby="gg-title"></main>
-  <script type="module">
-    import { startGolf } from "./src/gravity_golf.mjs";
-    startGolf(document.querySelector("main.gravity-golf"));
-  </script>
+  <a href="./?game=gravity-golf">Open Gravity Golf in Animator</a>
+  <script>location.replace("./?game=gravity-golf" + location.hash);</script>
 </body>
 </html>
