@@ -275,6 +275,42 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
 .control-panel .golf-launch:hover { background: #75341c; }
 .control-panel .golf-launch:focus-visible { outline-color: var(--ink); }
 
+.rail-toggle {
+  font: 600 13px system-ui, sans-serif;
+  border: 1px solid #9c8779; border-radius: 6px; padding: 7px 10px;
+  color: var(--ink); background: #faf4e9; cursor: pointer;
+}
+.rail-toggle:hover { background: #e5c9ab; }
+.rail-mode .playback-controls, .rail-mode .speed-control { display: none; }
+rail-practice {
+  width: 100%; height: 100%; display: flex; flex-direction: column;
+  overflow-y: auto; background: #101c26; color: #e7eee8;
+}
+.code-hidden rail-practice .rail-heading { padding-left: 54px; }
+.rail-heading, .rail-footer { padding: 12px clamp(10px, 2vw, 22px); }
+.rail-heading h2 { font: 500 24px/1.2 Georgia, serif; color: #eeefdf; }
+.rail-heading p, .rail-footer p { font-size: 13px; line-height: 1.4; color: #c9d6d7; }
+.rail-heading p { margin-top: 4px; }
+.rail-board { flex: 1; min-height: 90px; container-type: size; display: grid; place-items: center; }
+.rail-board canvas { display: block; width: min(100cqw, calc(100cqh * 960 / 460)); aspect-ratio: 960 / 460; }
+.rail-footer { background: #192831; }
+.rail-footer p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.rail-buttons { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+.rail-buttons button {
+  font: 600 13px system-ui, sans-serif; color: #e7eee8; background: #253640;
+  padding: 7px 10px; border: 1px solid #53636a; border-radius: 6px; cursor: pointer;
+}
+.rail-buttons [data-launch] { color: #162519; background: #d2ef94; border-color: #d2ef94; }
+.rail-buttons button:disabled { opacity: .55; cursor: default; }
+.rail-buttons button:enabled:hover { border-color: #edffcd; }
+@media (max-width: 740px) {
+  .app.rail-mode { flex-direction: column; overflow: auto; }
+  .app.rail-mode .code-col { width: 100%; max-width: none; flex: 0 0 30%; }
+  .rail-mode .animation-col { flex: 1 0 440px; }
+  .rail-mode .control-panel { gap: 7px 12px; padding: 8px 10px; }
+  .rail-mode .control-panel label { flex-basis: 120px; }
+}
+
 @media (max-width: 520px) {
   .code-header { gap: 4px; padding: 8px; }
   .code-title { font-size: 16px; padding-left: 6px; }

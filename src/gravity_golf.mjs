@@ -7,6 +7,7 @@ var be=["Stellar nursery","Magnetic coast","The rift","Deep orbit"],E=[{name:"Su
       <div class="gg-menu-buttons">
         <button data-continue class="gg-primary">Play tour</button>
         <button data-school>Flight school</button>
+        <a href="./?practice=rail">Animator rail practice</a>
         <button data-settings>Settings</button>
         <a href="./">Back to Animator</a>
       </div>
