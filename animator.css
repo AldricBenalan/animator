@@ -178,6 +178,30 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   font-variant-numeric: tabular-nums;
 }
 
+.control-actions {
+  flex: 1 0 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.playback-controls { display: inline-flex; max-width: 100%; }
+.playback-controls button {
+  background: #faf4e9;
+  color: var(--ink);
+  border: 1px solid #9c8779;
+  padding: 7px clamp(5px, 1vw, 12px);
+  font: 600 13px/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+.playback-controls button + button { margin-left: -1px; }
+.playback-controls button:first-child { border-radius: 6px 0 0 6px; }
+.playback-controls button:last-child { border-radius: 0 6px 6px 0; }
+.playback-controls button:enabled:hover { background: #e5c9ab; }
+.playback-controls button:disabled { color: #7d7067; cursor: default; }
+.playback-controls button:focus-visible { z-index: 1; }
+
 .control-panel input { width: 100%; accent-color: var(--clay); }
 
 .control-panel select {
