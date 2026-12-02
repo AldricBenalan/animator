@@ -451,6 +451,11 @@ rail-practice {
   display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
 }
 .gg-bar { margin: 0 0 10px; }
+.golf-angle { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border: 1px solid #47575d; border-radius: 8px; background: #192933; }
+.golf-angle > span { padding: 0 5px; color: #bdced2; font: 600 12px system-ui,sans-serif; }
+.golf-angle output { min-width: 4ch; color: #e6f6c9; text-align: center; font: 600 14px ui-monospace,monospace; }
+.gravity-golf .golf-angle button,.rail-buttons .golf-angle button { width: 34px; min-height: 34px; padding: 2px; border: 0; border-radius: 5px; background: #30414d; color: #f1f6e6; font-size: 18px; }
+@media (pointer:coarse) { .gravity-golf .golf-angle button,.rail-buttons .golf-angle button { width: 44px; min-height: 44px; } }
 .gg-modes { display: inline-flex; padding: 3px; background: #192933; border-radius: 8px; }
 .gravity-golf .gg-modes button { border: 0; background: transparent; color: #b8c7cc; }
 .gravity-golf .gg-modes [aria-pressed="true"] { background: #374853; color: #f5f7e9; }
