@@ -8,6 +8,9 @@
 </head>
 <body>
   <main class="gravity-golf" aria-labelledby="gg-title"></main>
-  <script type="module" src="./src/gravity_golf.mjs"></script>
+  <script type="module">
+    import { startGolf } from "./src/gravity_golf.mjs";
+    startGolf(document.querySelector("main.gravity-golf"));
+  </script>
 </body>
 </html>
