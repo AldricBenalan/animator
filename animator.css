@@ -1,0 +1,423 @@
+/* All styling for the Animator app. Its code only attaches class names. */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; }
+
+/* ── Layout: two columns ─────────────────────────────────────────────────── */
+
+.app {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  background: #1a1a2e;
+  color: #d4c5a0;
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+}
+
+/* Left column: the code editor. */
+.code-col {
+  width: 42%;
+  min-width: 320px;
+  max-width: 720px;
+  flex-shrink: 0;
+  display: flex;
+  border-right: 1px solid #3a3a5e;
+  background: #0f0f1e;
+}
+
+/* The code column stays in the DOM when collapsed, so CodeMirror keeps its
+   state; hiding it gives the right column the full width. */
+.app.code-hidden .code-col { display: none; }
+
+/* A small emoji button (the code pane's collapse toggle, and the playback
+   controls once they exist). */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #2a2a4a;
+  color: #d4c5a0;
+  border: 1px solid #4a4a8a;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 5px 8px;
+}
+.icon-btn:hover { background: #3a3a5e; }
+
+/* ── Code panel (left column) ───────────────────────────────────────────── */
+
+.code-panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #1a1a3e;
+  border-bottom: 1px solid #3a3a5e;
+}
+.code-title {
+  color: #e8d8b0;
+  font-family: 'Georgia', serif;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+/* Wrapper holding the editor. */
+.code-editor-wrap {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+}
+/* CodeMirror mount node: grows to fill the panel. */
+.code-editor {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+  background: #0d0d1a;
+}
+.code-editor .cm-editor { width: 100%; height: 100%; }
+
+/* Collapsible reference of the built-ins available to draw functions. */
+.reference {
+  margin: 8px 14px 0;
+  border: 1px solid #3a3a5e;
+  border-radius: 4px;
+  background: #0d0d1a;
+  overflow: hidden;
+}
+.reference-summary {
+  padding: 6px 12px;
+  cursor: pointer;
+  color: #b8a888;
+  font-family: monospace;
+  font-size: 12px;
+  user-select: none;
+}
+.reference-summary:hover { color: #e8d8b0; }
+.reference-body {
+  padding: 4px 12px 10px;
+  border-top: 1px solid #3a3a5e;
+}
+.reference-group { margin-top: 8px; }
+.reference-group-title {
+  color: #8a8aca;
+  font-family: monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+.reference-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 1px 0;
+}
+.reference-sig {
+  color: #89ddff;
+  font-family: monospace;
+  font-size: 12px;
+  white-space: pre;
+}
+.reference-desc { color: #6a7a8a; font-size: 11px; }
+
+/* ── Animation area (right column) ──────────────────────────────────────── */
+
+.animation-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.control-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 12px 16px;
+  border-top: 1px solid #3a3a5e;
+  background: #1a1a3e;
+}
+
+.control-panel label {
+  flex: 1 1 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.control-panel input { width: 100%; accent-color: #89ddff; }
+
+.control-panel select {
+  width: 100%;
+  padding: 4px;
+  background: #0d0d1a;
+  color: #d4c5a0;
+  border: 1px solid #4a4a8a;
+  border-radius: 4px;
+}
+
+.canvas-area {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0a0a14;
+  container-type: size;
+}
+
+/* Evaluation errors overlay the cleared canvas. */
+.output {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 16px;
+  overflow: auto;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #cfe3ff;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+/* Leave room for the reveal button, which only overlays this pane while the
+   code column is hidden. */
+.app.code-hidden .output { padding-top: 48px; }
+
+/* Button that reveals the code column again when it is hidden. */
+.reveal-code {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 10;
+}
+
+/* A centred square that fits the (possibly non-square) animation area. Give your
+   <canvas> this class, so that drawings aren't stretched. */
+.canvas {
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+}
+
+
+/* Gravity Golf */
+.golf-launch,.gravity-golf { font-family: system-ui, sans-serif; }
+.golf-launch {
+  text-decoration: none;
+  align-self: center; padding: 10px 16px; border: 0; border-radius: 20px;
+  background: #d3f489; color: #192625; font-weight: 750; cursor: pointer;
+}
+.golf-page,.golf-page body { height: auto; min-height: 100%; overflow: visible; background: #101c26; }
+.gravity-golf {
+  margin: 0 auto; width: 100%; max-width: 1120px; min-height: 100dvh;
+  color: #f4f4e8; background: #101c26;
+  font-size: 14px; line-height: 1.45;
+  color-scheme: dark;
+}
+.gravity-golf .gg-header a { text-decoration: none; }
+.gravity-golf button,.gravity-golf select,.gg-header a {
+  font: inherit; font-weight: 600; color: #e4e9df; background: #24323b;
+  border: 1px solid #47575d; border-radius: 8px; padding: 7px 11px; cursor: pointer;
+}
+.gravity-golf button:hover:not(:disabled),.gg-header a:hover { border-color: #d1f686; }
+.gravity-golf :focus-visible { outline: 2px solid #e0ff9b; outline-offset: 2px; }
+.gravity-golf :disabled { opacity: .45; cursor: default; }
+.gg-header,.gg-hole,.gg-hud,.gg-brand,.gg-edit,.gg-slider span { display: flex; align-items: center; }
+.gg-header,.gg-hole,.gg-slider span { justify-content: space-between; gap: 12px; }
+.gg-header { padding: 14px 23px; border-bottom: 1px solid #384750; }
+.gg-brand { gap: 12px; }
+.gg-brand i { background: #d6f79a; color: #192d31; border-radius: 50%; display: grid; place-items: center; width: 40px; height: 40px; font: 30px Georgia, serif; }
+.gg-header h1 { font: 600 31px/1 Georgia, serif; letter-spacing: -1.6px; }
+.gg-header em { color: #d1f58e; font-weight: 400; }
+.gg-board { padding: 20px; min-width: 0; }
+.gg-hole { margin-bottom: 14px; }
+.gg-hole small,.gg-scorecard small { text-transform: uppercase; font: 600 11px/1.3 ui-monospace,monospace; letter-spacing: .08em; color: #b3c4c9; }
+.gg-hole h2 { font: 500 clamp(24px,3vw,38px)/1.1 Georgia,serif; margin-top: 3px; letter-spacing: -.9px; }
+.gg-hud { gap: 18px; }
+.gg-hud span { display: grid; font-size: 12px; color: #bfced0; }
+.gg-hud strong { color: #e4f6bc; font: 650 20px/1.2 ui-monospace,monospace; }
+.gg-map { border-radius: 12px; overflow: hidden; background: #0b1421; border: 1px solid #475960; }
+.gg-map canvas { display: block; width: 100%; height: auto; aspect-ratio: 960 / 460; touch-action: none; cursor: crosshair; }
+.gg-report { color: #d0dfdc; margin: 10px 0 18px; min-height: 20px; font-size: 13px; }
+.gravity-golf h3 { font-size: 16px; font-weight: 650; margin-bottom: 9px; }
+.gg-scorecard [data-holes] { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+.gg-scorecard button { display: grid; gap: 4px; text-align: left; background: #192731; }
+.gg-scorecard button[aria-current="step"] { border-color: #a9c878; background: #26352e; }
+.gg-scorecard button span { color: #bfcebd; font-size: 12px; font-weight: 450; }
+.gg-slider { display: block; margin: 10px 0; }
+.gg-slider span { color: #d7e0dd; }
+.gg-slider output { font: 600 13px ui-monospace,monospace; color: #d7f99d; }
+.gg-slider input { display: block; width: 100%; accent-color: #cff18a; margin-top: 7px; }
+.gravity-golf .gg-fire { padding: 7px 14px; background: #d3f688; color: #19251d; font-weight: 750; border: 1px solid #ddfba1; }
+@media (max-width: 760px) {
+  .gg-header,.gg-board { padding: 12px; }
+  .gg-hud { gap: 9px; } .gg-scorecard button { padding: 7px; }
+  .app .code-col { min-width: 0; width: 38%; }
+}
+
+
+/* Sector colors and progress. */
+.gravity-golf { --sector: #d3f489; }
+.gravity-golf[data-region="1"] { --sector: #ffc083; }
+.gravity-golf[data-region="2"] { --sector: #d8acff; }
+.gravity-golf[data-region="3"] { --sector: #8ff0e4; }
+.gg-hole small { color: var(--sector); }
+.gg-objectives { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: -1px 0 11px; font-size: 12px; color: #c7d6da; }
+.gg-objectives b { color: var(--sector); margin-right: 3px; }
+.gg-objectives span { padding: 3px 8px; border: 1px solid #42545d; border-radius: 10px; }
+.gg-objectives .complete { color: #d3f489; border-color: #789756; }
+.gg-report { margin-bottom: 4px; }
+.gg-scorecard { grid-column: 1/-1; padding: 16px 20px 22px; border-top: 1px solid #384750; }
+.gg-tour-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 5px; }
+.gg-tour-head span,.gg-medal-key,.gg-tools [data-timing] p { color: #bfced0; font-size: 12px; }
+.gg-medal-key { margin-top: 8px; }
+.gg-sectors { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; margin: 5px 0 12px; }
+.gg-sectors button { position: relative; border-top: 3px solid #688b85; }
+.gg-sectors button:nth-child(2) { border-top-color: #bd9269; }
+.gg-sectors button:nth-child(3) { border-top-color: #a98bbf; }
+.gg-sectors button:nth-child(4) { border-top-color: #68bbb0; }
+.gg-sectors button[aria-pressed="true"] { border-color: var(--sector); background: #2a3740; }
+.gg-scorecard [data-index][hidden],.gg-recorder[hidden] { display: none; }
+.gg-recorder { background: #1b2b37; border-radius: 8px; padding: 8px 12px; margin-top: 9px; }
+.gg-recorder label { display: grid; grid-template-columns: auto 50px 1fr; align-items: center; gap: 8px; }
+.gg-recorder input { width: 100%; accent-color: var(--sector); }
+.gg-recorder output { font: 12px monospace; }
+.gg-header-actions { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.gg-debrief:not([hidden]) {
+  display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;
+  margin-top: 8px; padding: 12px 15px; border-left: 3px solid var(--sector);
+  background: #25352e; border-radius: 4px;
+}
+.gg-debrief strong { font: 20px Georgia,serif; color: #e0fac0; }
+.gg-debrief span { color: #d1e6c4; font-size: 13px; }
+@media(max-width:520px) {
+  .gg-header { flex-wrap: wrap; }
+  .gg-brand { gap: 7px; }
+  .gg-header h1 { font-size: 25px; }
+  .gg-header-actions button,.gg-header-actions a { font-size: 12px; padding: 6px 8px; }
+}
+@media(max-width:760px) {
+  .gg-sectors { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .gg-scorecard { padding: 12px; }
+  .gg-scorecard [data-holes] { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .gg-hud strong { white-space: nowrap; }
+}
+
+.gg-bar,.gg-secondary,.gg-workshop,.gg-tools [data-timing] {
+  display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+}
+.gg-bar { margin: 0 0 10px; }
+.gg-modes { display: inline-flex; padding: 3px; background: #192933; border-radius: 8px; }
+.gravity-golf .gg-modes button { border: 0; background: transparent; color: #b8c7cc; }
+.gravity-golf .gg-modes [aria-pressed="true"] { background: #374853; color: #f5f7e9; }
+.gg-bar p { flex: 1 1 200px; color: #bcccd0; font-size: 13px; }
+.gg-bar .gg-fire { margin-left: auto; }
+.gg-map:has(canvas:focus-visible) { outline: 2px solid var(--sector); }
+.gravity-golf[data-tool="aim"] canvas { cursor: grab; }
+.gravity-golf[data-tool="aim"] canvas:active { cursor: grabbing; }
+.gg-report:empty,.gravity-golf [hidden] { display: none; }
+.gg-tools { margin-top: 10px; }
+.gg-secondary { gap: 16px; align-items: baseline; }
+.gg-secondary summary,.gg-scorecard summary { cursor: pointer; font-weight: 600; }
+.gravity-golf .gg-secondary button { border: 0; background: transparent; padding: 7px 0; color: #c1ced0; font-size: 13px; }
+.gg-precision { max-width: 100%; }
+.gg-precision[open] { flex-basis: 100%; }
+.gg-precision .gg-slider,.gg-workshop .gg-slider,.gg-tools [data-timing] .gg-slider { width: min(240px,100%); }
+.gg-precision p,.gg-tools [data-tip-text] { font-size: 13px; color: #bacbd0; margin: 6px 0; }
+.gg-workshop { padding: 6px 0; }
+.gg-tour-head { justify-content: flex-start; gap: 12px; }
+.gg-tour-head::before { content: "▸"; color: var(--sector); }
+.gg-scorecard[open]>.gg-tour-head::before { content: "▾"; }
+.gg-scorecard summary::marker { content: ""; }
+.gg-sectors { margin-top: 14px; }
+.gg-objectives span { border: 0; padding: 1px 5px; }
+.gg-objectives .complete { color: #cbe99b; }
+@media(max-width:620px){
+  .gg-bar { gap: 6px; }
+  .gg-bar p { order: 3; flex-basis: 100%; }
+  .gg-hud { gap: 10px; }
+  .gg-tour-head { gap: 7px; }
+  .gg-workshop .gg-slider { flex: 1 1 110px; }
+}
+
+/* Clubhouse and field instruction */
+.gg-club {
+  margin: auto; width: min(460px,94vw); max-height: 93dvh; overflow-y: auto;
+  padding: 0; color: #e9f1e9; background: #11212b; border: 1px solid #5a716b;
+  border-radius: 18px; box-shadow: 0 22px 90px #0009; color-scheme: dark;
+}
+.gg-club::backdrop { background: #071018cb; backdrop-filter: blur(4px); }
+.gg-club section { padding: 24px; }
+.gg-club h2 { font: 500 38px/1.1 Georgia,serif; letter-spacing: -.04em; margin: 0 0 9px; }
+.gg-club h2 em { color: #dcf79e; }
+.gg-club p { color: #b6c9c9; font-size: 13px; line-height: 1.5; }
+.gg-club [data-options] label {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  margin: 15px 0 7px; font-size: 14px;
+}
+.gg-club input { accent-color: #d5ef92; }
+.gg-menu-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 22px; }
+.gg-club .gg-primary { background: #d5f697; border-color: #d5f697; color: #162923; }
+.gg-club [data-continue] { grid-column: 1/-1; padding: 12px; }
+.gg-menu-buttons a { grid-column: 1/-1; text-align: center; color: #beccca; padding-top: 5px; }
+.gg-club [data-back] { width: 100%; margin-top: 18px; }
+.gg-emblem {
+  position: relative; height: 116px; overflow: hidden; margin: -24px -24px 21px;
+  background: radial-gradient(ellipse at 70% 80%,#2a4c51,transparent 64%),#0c1826;
+}
+.gg-emblem i {
+  position: absolute; top: 29%; right: 19%; width: 102px; height: 102px; border-radius: 50%;
+  background: radial-gradient(at 29% 24%,#ddfad0 0,#66c8b1 24%,#26666e 52%,#102333 80%);
+  box-shadow: -3px -2px 14px #85e9c62b;
+}
+.gg-emblem b {
+  position: absolute; width: 79%; height: 100px; top: 44%; left: 6%; border-radius: 50%;
+  border-top: 2px dashed #e4ebc485; transform: rotate(-18deg);
+}
+.gg-emblem b::after { content: ""; position: absolute; left: 29%; top: -4px; width: 9px; height: 9px; background: #fff9ce; border-radius: 50%; box-shadow: 0 0 12px #ffdc8a; }
+.gg-lesson:not([hidden]) { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: #223832; border-left: 3px solid #d5f697; padding: 10px 13px; margin: 10px 0; border-radius: 5px; }
+.gg-lesson strong { color: #e2f6bb; }
+.gg-lesson span { flex: 1 1 250px; }
+@media(max-width:460px){.gg-club [data-options] label { align-items: flex-start; flex-direction: column; } .gg-club [data-options] select { width: 100%; }}
+.gravity-golf .gg-launchpad {
+  --pull: 0; position: relative; overflow: hidden; width: min(245px,100%); min-height: 40px;
+  padding: 6px 35px; touch-action: none; user-select: none; cursor: grab;
+  border: 1px solid #6b806e; border-radius: 24px; color: #e5f1cc; background: #192c2c;
+}
+.gg-launchpad:active { cursor: grabbing; }
+.gg-launchpad i {
+  position: absolute; top: 50%; right: 8px; width: 20px; height: 20px; border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%,#ffffd4,#bede8e 55%,#769877);
+  box-shadow: 0 0 8px #d5f69755; transform: translate(calc(-76px * var(--pull)),-50%);
+  pointer-events: none;
+}
+.gg-launchpad[data-direction="forward"] i { left: 8px; right: auto; transform: translate(calc(76px * var(--pull)),-50%); }
+.gg-launchpad span { position: relative; z-index: 1; font-variant-numeric: tabular-nums; text-shadow: 0 1px 3px #101c26; }
+.gg-first-flight .gg-menu-buttons [data-school] { grid-column: 1/-1; grid-row: 1; padding: 12px; color: #162923; background: #d5f697; border-color: #d5f697; }
+.gg-first-flight .gg-menu-buttons [data-continue] { grid-column: auto; color: #e4e9df; background: #24323b; border-color: #47575d; }
+@media(max-width:620px) { .gravity-golf .gg-launchpad { order: 3; width: 100%; } }
+.gg-archive { margin-top: 12px; color: #bdcbcb; font-size: 13px; }
+.gg-archive ul { padding: 6px 0 0 20px; }
+@media(max-width:520px) {
+  .gg-lesson:not([hidden]) { display: grid; grid-template-columns: 1fr auto; }
+  .gg-lesson span { grid-row: 2; grid-column: 1/-1; }
+  .gg-lesson button { grid-row: 1; grid-column: 2; padding: 4px 8px; }
+}
+.gg-lesson label { display: grid; gap: 3px; color: #ddf4c3; font-size: 12px; }
+.gg-lesson select { max-width: 100%; }
