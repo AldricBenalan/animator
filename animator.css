@@ -9,8 +9,12 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   display: flex;
   width: 100vw;
   height: 100vh;
-  background: #1a1a2e;
-  color: #d4c5a0;
+  --panel-edge: #374850;
+  --accent: #96d5ca;
+  background: #101820;
+  gap: 6px;
+  padding: 6px;
+  color: #d7e1e2;
   font-family: system-ui, sans-serif;
   font-size: 14px;
 }
@@ -22,7 +26,9 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   max-width: 720px;
   flex-shrink: 0;
   display: flex;
-  border-right: 1px solid #3a3a5e;
+  border: 1px solid var(--panel-edge);
+  border-radius: 8px;
+  overflow: hidden;
   background: #0f0f1e;
 }
 
@@ -36,16 +42,16 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #2a2a4a;
-  color: #d4c5a0;
-  border: 1px solid #4a4a8a;
+  background: #2d3c47;
+  color: #d7e1e2;
+  border: 1px solid #53666f;
   border-radius: 4px;
   cursor: pointer;
   font-size: 14px;
   line-height: 1;
   padding: 5px 8px;
 }
-.icon-btn:hover { background: #3a3a5e; }
+.icon-btn:hover { background: var(--panel-edge); }
 
 /* ── Code panel (left column) ───────────────────────────────────────────── */
 
@@ -62,11 +68,11 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   justify-content: space-between;
   gap: 12px;
   padding: 10px 14px;
-  background: #1a1a3e;
-  border-bottom: 1px solid #3a3a5e;
+  background: #202e38;
+  border-bottom: 1px solid var(--panel-edge);
 }
 .code-title {
-  color: #e8d8b0;
+  color: #edf2ef;
   font-family: 'Georgia', serif;
   font-size: 16px;
   letter-spacing: 1px;
@@ -92,7 +98,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
 /* Collapsible reference of the built-ins available to draw functions. */
 .reference {
   margin: 8px 14px 0;
-  border: 1px solid #3a3a5e;
+  border: 1px solid var(--panel-edge);
   border-radius: 4px;
   background: #0d0d1a;
   overflow: hidden;
@@ -100,15 +106,15 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
 .reference-summary {
   padding: 6px 12px;
   cursor: pointer;
-  color: #b8a888;
+  color: #bacbc6;
   font-family: monospace;
   font-size: 12px;
   user-select: none;
 }
-.reference-summary:hover { color: #e8d8b0; }
+.reference-summary:hover { color: #edf2ef; }
 .reference-body {
   padding: 4px 12px 10px;
-  border-top: 1px solid #3a3a5e;
+  border-top: 1px solid var(--panel-edge);
 }
 .reference-group { margin-top: 8px; }
 .reference-group-title {
@@ -132,11 +138,14 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   font-size: 12px;
   white-space: pre;
 }
-.reference-desc { color: #6a7a8a; font-size: 11px; }
+.reference-desc { color: #9aaeb8; font-size: 11px; }
 
 /* ── Animation area (right column) ──────────────────────────────────────── */
 
 .animation-col {
+  border: 1px solid var(--panel-edge);
+  border-radius: 8px;
+  overflow: hidden;
   flex: 1;
   min-width: 0;
   display: flex;
@@ -147,9 +156,9 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
-  padding: 12px 16px;
-  border-top: 1px solid #3a3a5e;
-  background: #1a1a3e;
+  padding: 14px 18px;
+  border-top: 1px solid var(--panel-edge);
+  background: #202e38;
 }
 
 .control-panel label {
@@ -159,14 +168,14 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   gap: 8px;
 }
 
-.control-panel input { width: 100%; accent-color: #89ddff; }
+.control-panel input { width: 100%; accent-color: var(--accent); }
 
 .control-panel select {
   width: 100%;
-  padding: 4px;
-  background: #0d0d1a;
-  color: #d4c5a0;
-  border: 1px solid #4a4a8a;
+  padding: 5px 8px;
+  background: #111c24;
+  color: #d7e1e2;
+  border: 1px solid #53666f;
   border-radius: 4px;
 }
 
@@ -178,7 +187,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #0a0a14;
+  background: #0d131c;
   container-type: size;
 }
 
@@ -215,6 +224,8 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   height: min(100cqw, 100cqh);
 }
 
+
+.app :is(button, select, summary, a, input):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* Gravity Golf */
 .golf-launch,.gravity-golf { font-family: system-ui, sans-serif; }
